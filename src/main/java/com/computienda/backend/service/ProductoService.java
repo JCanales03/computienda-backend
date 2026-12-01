@@ -36,10 +36,12 @@ public class ProductoService {
     // Actualiza los campos de un producto existente si el ID coincide
     public Optional<Producto> actualizar(Long id, Producto datosNuevos) {
         return productoRepository.findById(id).map(productoExistente -> {
+            productoExistente.setCodigo(datosNuevos.getCodigo());
             productoExistente.setNombre(datosNuevos.getNombre());
             productoExistente.setDescripcion(datosNuevos.getDescripcion());
             productoExistente.setPrecio(datosNuevos.getPrecio());
             productoExistente.setStock(datosNuevos.getStock());
+            productoExistente.setStockCritico(datosNuevos.getStockCritico());
             productoExistente.setImagen(datosNuevos.getImagen());
             productoExistente.setCategoria(datosNuevos.getCategoria());
             return productoRepository.save(productoExistente);

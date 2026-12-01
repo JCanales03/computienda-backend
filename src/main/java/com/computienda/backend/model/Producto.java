@@ -1,5 +1,6 @@
 package com.computienda.backend.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -14,6 +15,11 @@ public class Producto {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    // Codigo interno unico del producto (ej: PROD-101), usado por el frontend
+    @NotBlank(message = "El codigo es obligatorio")
+    @Column(nullable = false, unique = true)
+    private String codigo;
 
     // Nombre obligatorio del producto
     @NotBlank(message = "El nombre es obligatorio")
@@ -36,10 +42,14 @@ public class Producto {
     @Column(nullable = false)
     private Integer stock;
 
+    // Umbral minimo de stock; mapeado como "stock_critico" en JSON para coincidir con el frontend
+    @JsonProperty("stock_critico")
+    private Integer stockCritico = 5;
+
     // Ruta o URL de la imagen del producto
     private String imagen;
 
-    // Categoria a la que pertenece (ej: Notebooks, Perifericos, Componentes)
+    // Categoria del producto (coincide con las opciones del formulario admin)
     private String categoria;
 
     // Constructor vacio requerido por JPA
@@ -47,7 +57,8 @@ public class Producto {
     }
 
     // Constructor con parametros para facilitar la creacion de instancias
-    public Producto(String nombre, String descripcion, Integer precio, Integer stock, String imagen, String categoria) {
+    public Producto(String codigo, String nombre, String descripcion, Integer precio, Integer stock, String imagen, String categoria) {
+        this.codigo = codigo;
         this.nombre = nombre;
         this.descripcion = descripcion;
         this.precio = precio;
@@ -60,6 +71,9 @@ public class Producto {
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
+    public String getCodigo() { return codigo; }
+    public void setCodigo(String codigo) { this.codigo = codigo; }
+
     public String getNombre() { return nombre; }
     public void setNombre(String nombre) { this.nombre = nombre; }
 
@@ -71,6 +85,9 @@ public class Producto {
 
     public Integer getStock() { return stock; }
     public void setStock(Integer stock) { this.stock = stock; }
+
+    public Integer getStockCritico() { return stockCritico; }
+    public void setStockCritico(Integer stockCritico) { this.stockCritico = stockCritico; }
 
     public String getImagen() { return imagen; }
     public void setImagen(String imagen) { this.imagen = imagen; }

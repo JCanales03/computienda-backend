@@ -20,44 +20,49 @@ public class DataLoader {
             if (productoRepository.count() == 0) {
                 List<Producto> productosIniciales = List.of(
                     new Producto(
-                        "Notebook Gamer Asus TUF F15",
-                        "Intel Core i7, 16GB RAM, SSD 512GB, RTX 4060",
-                        949990,
+                        "PROD-001",
+                        "Procesador AMD Ryzen 7 5800X",
+                        "8 nucleos, 16 hilos, frecuencia turbo hasta 4.7 GHz, socket AM4",
+                        219990,
                         12,
-                        "img/notebook-asus.jpg",
-                        "Notebooks"
+                        "img/ryzen-7.jpg",
+                        "Procesadores"
                     ),
                     new Producto(
+                        "PROD-002",
                         "Mouse Gamer Logitech G502 Hero",
                         "Sensor optico HERO 25K, 11 botones programables, RGB",
                         49990,
                         35,
                         "img/mouse-g502.jpg",
-                        "Perifericos"
+                        "Periféricos"
                     ),
                     new Producto(
+                        "PROD-003",
                         "Teclado Mecanico Redragon Kumara",
                         "Switches Outemu Blue, retroiluminacion RGB, formato TKL",
                         39990,
                         20,
                         "img/teclado-kumara.jpg",
-                        "Perifericos"
+                        "Periféricos"
                     ),
                     new Producto(
-                        "Monitor Gamer 24 pulgadas 144Hz",
-                        "Panel IPS Full HD, tiempo de respuesta 1ms, FreeSync",
-                        159990,
+                        "PROD-004",
+                        "Tarjeta de Video NVIDIA RTX 4060 8GB",
+                        "Arquitectura Ada Lovelace, GDDR6, DLSS 3 y Ray Tracing",
+                        349990,
                         8,
-                        "img/monitor-144hz.jpg",
-                        "Monitores"
+                        "img/rtx-4060.jpg",
+                        "Tarjetas de Video"
                     ),
                     new Producto(
+                        "PROD-005",
                         "SSD NVMe Kingston 1TB",
                         "Interfaz PCIe 4.0 M.2, lectura hasta 3500 MB/s",
                         64990,
                         25,
                         "img/ssd-kingston.jpg",
-                        "Componentes"
+                        "Almacenamiento"
                     )
                 );
 

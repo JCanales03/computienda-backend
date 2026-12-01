@@ -3,11 +3,13 @@ package com.computienda.backend.controller;
 import com.computienda.backend.model.Producto;
 import com.computienda.backend.service.ProductoService;
 import jakarta.validation.Valid;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 // Controlador REST que expone los endpoints CRUD de productos bajo /api/v1/productos
 @RestController
@@ -35,19 +37,29 @@ public class ProductoController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    // POST /api/v1/productos -> Crea un nuevo producto validando los datos de entrada
+    // POST /api/v1/productos -> Crea un nuevo producto y retorna 409 si el codigo ya existe
     @PostMapping
-    public ResponseEntity<Producto> crearProducto(@Valid @RequestBody Producto producto) {
-        Producto nuevo = productoService.guardar(producto);
-        return ResponseEntity.status(HttpStatus.CREATED).body(nuevo);
+    public ResponseEntity<?> crearProducto(@Valid @RequestBody Producto producto) {
+        try {
+            Producto nuevo = productoService.guardar(producto);
+            return ResponseEntity.status(HttpStatus.CREATED).body(nuevo);
+        } catch (DataIntegrityViolationException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body(Map.of("error", "Ya existe un producto registrado con el codigo: " + producto.getCodigo()));
+        }
     }
 
-    // PUT /api/v1/productos/{id} -> Actualiza un producto existente
+    // PUT /api/v1/productos/{id} -> Actualiza un producto existente y valida duplicidad de codigo
     @PutMapping("/{id}")
-    public ResponseEntity<Producto> actualizarProducto(@PathVariable Long id, @Valid @RequestBody Producto producto) {
-        return productoService.actualizar(id, producto)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+    public ResponseEntity<?> actualizarProducto(@PathVariable Long id, @Valid @RequestBody Producto producto) {
+        try {
+            return productoService.actualizar(id, producto)
+                    .map(ResponseEntity::ok)
+                    .orElse(ResponseEntity.notFound().build());
+        } catch (DataIntegrityViolationException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body(Map.of("error", "Ya existe otro producto con el codigo: " + producto.getCodigo()));
+        }
     }
 
     // DELETE /api/v1/productos/{id} -> Elimina un producto por ID
