@@ -170,7 +170,7 @@ contraseña de 4 a 10 caracteres; RUN sin puntos ni guion (ej: `19011022K`). El 
 - Contraseñas con **BCrypt**; nunca se devuelven en la API.
 - Los errores devuelven un JSON uniforme (`message` y, en validaciones, `errores` por campo).
 
-## 9. Estructura
+## 7. Estructura
 
 ```text
 src/main/java/com/computienda/backend
