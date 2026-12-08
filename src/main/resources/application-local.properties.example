@@ -1,0 +1,19 @@
+# =====================================================================
+#  Plantilla de configuracion local (La CompuTienda - Backend)
+#
+#  1) Copia este archivo con el nombre:  application-local.properties
+#     (en esta misma carpeta: src/main/resources/)
+#  2) Reemplaza los valores entre < >.
+#  3) Arranca el backend con el perfil "local".
+#
+#  application-local.properties esta en .gitignore: NUNCA lo subas a GitHub.
+# =====================================================================
+
+# Supabase -> boton "Connect" -> "Session pooler": copia el host y el usuario EXACTOS.
+# (Ejemplo de forma: jdbc:postgresql://aws-X-REGION.pooler.supabase.com:5432/postgres)
+spring.datasource.url=jdbc:postgresql://<HOST-DEL-POOLER>:5432/postgres
+spring.datasource.username=postgres.<PROJECT-REF>
+spring.datasource.password=<CLAVE-DE-LA-BASE-DE-DATOS>
+
+# Secreto para firmar los JWT (minimo 32 caracteres). Inventa uno propio.
+app.jwt.secret=<cadena-aleatoria-de-32-o-mas-caracteres>

@@ -1,15 +1,32 @@
 package com.computienda.backend.repository;
 
 import com.computienda.backend.model.Producto;
+import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
-// Repositorio JPA que gestiona las consultas SQL hacia la tabla productos
 @Repository
 public interface ProductoRepository extends JpaRepository<Producto, Long> {
 
-    // Consulta derivada para filtrar productos por categoria sin distinguir mayusculas
-    List<Producto> findByCategoriaIgnoreCase(String categoria);
+    List<Producto> findByCategoriaId(Long categoriaId);
+
+    boolean existsByCodigoIgnoreCase(String codigo);
+
+    boolean existsByCodigoIgnoreCaseAndIdNot(String codigo, Long id);
+
+    boolean existsByCategoriaId(Long categoriaId);
+
+    /**
+     * Lee el producto bloqueando la fila (SELECT ... FOR UPDATE) hasta que termine la transaccion.
+     * Evita que dos compras simultaneas descuenten el mismo stock.
+     */
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select p from Producto p where p.id = :id")
+    Optional<Producto> findByIdForUpdate(@Param("id") Long id);
 }

@@ -1,73 +1,67 @@
 package com.computienda.backend.model;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
-import jakarta.persistence.*;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 
-// Entidad JPA mapeada a la tabla "productos" en la base de datos
+/** Entidad PRODUCTO. Cada producto pertenece a una Categoria (relacion N:1). */
 @Entity
 @Table(name = "productos")
 public class Producto {
 
-    // Clave primaria autoincremental
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Codigo interno unico del producto (ej: PROD-101), usado por el frontend
-    @NotBlank(message = "El codigo es obligatorio")
-    @Column(nullable = false, unique = true)
+    // Codigo interno unico (ej: PROD-101)
+    @Column(nullable = false, unique = true, length = 30)
     private String codigo;
 
-    // Nombre obligatorio del producto
-    @NotBlank(message = "El nombre es obligatorio")
-    @Column(nullable = false)
+    @Column(nullable = false, length = 100)
     private String nombre;
 
-    // Descripcion detallada del producto
     @Column(length = 500)
     private String descripcion;
 
-    // Precio unitario en pesos chilenos, no puede ser negativo
-    @NotNull(message = "El precio es obligatorio")
-    @Min(value = 0, message = "El precio no puede ser negativo")
+    // Precio unitario en pesos chilenos
     @Column(nullable = false)
     private Integer precio;
 
-    // Cantidad disponible en inventario
-    @NotNull(message = "El stock es obligatorio")
-    @Min(value = 0, message = "El stock no puede ser negativo")
     @Column(nullable = false)
     private Integer stock;
 
-    // Umbral minimo de stock; mapeado como "stock_critico" en JSON para coincidir con el frontend
-    @JsonProperty("stock_critico")
+    // Cuando stock <= stockCritico el producto se muestra en alerta en el panel
+    @Column(name = "stock_critico")
     private Integer stockCritico = 5;
 
-    // Ruta o URL de la imagen del producto
+    @Column(length = 500)
     private String imagen;
 
-    // Categoria del producto (coincide con las opciones del formulario admin)
-    private String categoria;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "categoria_id")
+    private Categoria categoria;
 
-    // Constructor vacio requerido por JPA
     public Producto() {
     }
 
-    // Constructor con parametros para facilitar la creacion de instancias
-    public Producto(String codigo, String nombre, String descripcion, Integer precio, Integer stock, String imagen, String categoria) {
+    public Producto(String codigo, String nombre, String descripcion, Integer precio, Integer stock,
+                    Integer stockCritico, String imagen, Categoria categoria) {
         this.codigo = codigo;
         this.nombre = nombre;
         this.descripcion = descripcion;
         this.precio = precio;
         this.stock = stock;
+        this.stockCritico = stockCritico;
         this.imagen = imagen;
         this.categoria = categoria;
     }
 
-    // Getters y Setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
@@ -92,6 +86,6 @@ public class Producto {
     public String getImagen() { return imagen; }
     public void setImagen(String imagen) { this.imagen = imagen; }
 
-    public String getCategoria() { return categoria; }
-    public void setCategoria(String categoria) { this.categoria = categoria; }
+    public Categoria getCategoria() { return categoria; }
+    public void setCategoria(Categoria categoria) { this.categoria = categoria; }
 }
